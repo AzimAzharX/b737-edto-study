@@ -1,0 +1,11 @@
+const fs=require('fs');const ts=(()=>{try{return require('typescript')}catch{return require('/opt/nvm/versions/node/v22.16.0/lib/node_modules/typescript/lib/typescript.js')}})();const root=__dirname;
+let data=fs.readFileSync(root+'/src/data.js','utf8').replace(/export const /g,'const ');
+let app=fs.readFileSync(root+'/src/main.jsx','utf8');
+app=app.replace(/^import React.*?from 'react';\n/m,'').replace(/^import\{createRoot\}from'react-dom\/client';\n/m,'').replace(/^import\{.*?\}from'lucide-react';\n/m,'').replace(/^import\{modules.*?\}from'\.\/data';\n/m,'').replace(/^import'\.\/style\.css';\n/m,'');
+app=app.replaceAll('import.meta.env.BASE_URL',"'./'");
+const header='const {useState,useMemo,useEffect}=React;const {createRoot}=ReactDOM;const {BookOpen,LayoutDashboard,Brain,Layers,Route,Search,BookMarked,CheckCircle2,ChevronRight,ChevronLeft,RotateCcw,Download,Upload,Bookmark,ArrowRight,Menu,X,ShieldCheck,GraduationCap,Sun,Moon,Target,Trophy,Clock,ExternalLink,Info,Shuffle,Check,Copy,Trash2}=Icons;\n';
+const transpiled=ts.transpileModule(header+data+'\n'+app,{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.None,jsx:ts.JsxEmit.React},fileName:'app.jsx'});
+const runtime=fs.readFileSync(root+'/src/runtime.js','utf8');
+fs.writeFileSync(root+'/app.js',runtime+'\n'+transpiled.outputText);
+fs.copyFileSync(root+'/src/style.css',root+'/style.css');
+console.log('Build complete',fs.statSync(root+'/app.js').size,'bytes');
