@@ -1,6 +1,6 @@
 {
   "name": "b737-edto-study-hub",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Offline-first B737 EDTO training and quiz website",
   "scripts": {

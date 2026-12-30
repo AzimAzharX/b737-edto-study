@@ -1,5 +1,5 @@
 const PREFIX='b737-edto-study:'+self.registration.scope+':';
-const CACHE=PREFIX+'v1';
+const CACHE=PREFIX+'v2';
 const SHELL=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith(PREFIX)&&x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim()});
